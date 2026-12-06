@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Registration</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightblue;
+        }
+
+        form {
+            background: white;
+            width: 350px;
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 95%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+
+        button {
+            background-color: blue;
+            color: white;
+            padding: 10px;
+            border: none;
+        }
+
+        #error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<form id="regForm">
+    <h2>User Registration</h2>
+
+    <input type="text" id="name"
+           placeholder="Full Name" required>
+
+    <input type="text" id="username"
+           placeholder="Username" required>
+
+    <input type="email" id="email"
+           placeholder="Email Address" required>
+
+    <input type="password" id="password"
+           placeholder="Password" required>
+
+    <input type="password" id="confirm"
+           placeholder="Confirm Password" required>
+
+    <p id="error"></p>
+
+    <button type="submit">Register</button>
+</form>
+
+<script>
+document.getElementById("regForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let username = document.getElementById("username").value;
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+    let confirm = document.getElementById("confirm").value;
+
+    let error = document.getElementById("error");
+
+    if (name == "" || username == "" ||
+        email == "" || password == "" ||
+        confirm == "") {
+
+        error.innerHTML = "All fields are required";
+    }
+
+    else if (password != confirm) {
+
+        error.innerHTML = "Passwords do not match";
+    }
+
+    else {
+
+        error.style.color = "green";
+        error.innerHTML = "Registration Successful!";
+    }
+});
+</script>
+
+</body>
+</html>ss
